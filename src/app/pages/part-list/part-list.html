@@ -1,0 +1,26 @@
+<h2>Parts</h2>
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+} @else {
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Brand</th>
+      <th>Price</th>
+    </tr>
+    @for (part of parts(); track part._id) {
+      <tr>
+        <td>{{ part.name }}</td>
+        <td>{{ part.type }}</td>
+        <td>{{ part.brand }}</td>
+        <td>€{{ part.price }}</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="4">No parts yet.</td></tr>
+    }
+  </table>
+}

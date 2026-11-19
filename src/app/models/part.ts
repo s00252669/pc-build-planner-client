@@ -15,3 +15,13 @@ export interface PartsResponse {
   limit: number;
   items: Part[];
 }
+
+export interface CreatePartDto {
+  name: string;
+  type: string;
+  brand: string;
+  price: number;
+  wattage: number;
+  socket?: string;
+  memoryType?: string;
+}

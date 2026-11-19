@@ -1,15 +1,29 @@
-<form [formGroup]="partForm" (ngSubmit)="onSubmit()">
+<form [formGroup]="partForm" (ngSubmit)="onSubmit()" class="part-form">
   <h2>Add A Part</h2>
+
+ <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" placeholder="e.g. Ryzen 5 7600" />
+    @if (partForm.controls.name.hasError('required')) {
+      <mat-error>Name is required</mat-error>
+    } @else if (partForm.controls.name.hasError('minlength')) {
+      <mat-error>Name must be at least 2 characters</mat-error>
+    } @else if (partForm.controls.name.hasError('maxlength')) {
+      <mat-error>Name must be 100 characters or fewer</mat-error>
+    }
+  </mat-form-field>
 
   <mat-form-field appearance="fill">
     <mat-label>Type</mat-label>
-    <input matInput formControlName="type" required>
+    <select matNativeControl formControlName="type">
+   <option value="">Select a type</option>
     <option value="CPU">CPU</option>
     <option value="GPU">GPU</option>
     <option value="Motherboard">Motherboard</option>
     <option value="RAM">RAM</option>
     <option value="PSU">PSU</option>
     <option value="Storage">Storage</option>
+    </select>
     <mat-error>Type is required</mat-error>
   </mat-form-field>
 
@@ -21,13 +35,13 @@
 
   <mat-form-field appearance="fill">
     <mat-label>Price </mat-label>
-    <input matInput formControlName="price" placeholder="e.g., 299.99" required>
+    <input matInput type="number" formControlName="price" placeholder="e.g., 299.99" required>
     <mat-error>Price is required</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="fill">
       <mat-label>Wattage</mat-label>
-      <input matInput formControlName="wattage" placeholder="e.g., 650" required>
+      <input matInput type="number" formControlName="wattage" placeholder="e.g., 650" required>
       <mat-error>Wattage is required</mat-error>
     </mat-form-field>
 
@@ -39,12 +53,19 @@
 
     <mat-form-field appearance="fill">
         <mat-label>Memory Type</mat-label>
-        <input matInput formControlName="memoryType" placeholder="e.g., DDR4">
-        <mat-hint>Only required for RAM</mat-hint>
+       <select matNativeControl formControlName="memoryType">
+      <option value="">None</option>
+      <option value="DDR4">DDR4</option>
+      <option value="DDR5">DDR5</option>
+       </select>
+        <mat-hint>Needed for RAM and motherboards</mat-hint>
     </mat-form-field>
 
-    <div class="button-group">
-        <button mat-raised-button color="primary" type="submit" [disabled]="saving()">Add Part</button>
-        <button mat-raised-button color="warn" type="button" routerLink="/parts">Cancel</button>
-        
-    </div>
+   @if (saveError(); as message) { <p role="alert">{{ message }}</p> }
+  <div class="button-group">
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Save part' }}
+    </button>
+    <a matButton routerLink="/parts">Cancel</a>
+  </div>
+</form>

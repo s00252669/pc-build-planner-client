@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { PartService } from '../../../../services/part.service';
+import { CreatePartDto } from '../../../../models/part';
 
 @Component({
   imports: [
@@ -28,7 +29,7 @@ export class PartForm {
 
 
   partForm = this.formBuilder.nonNullable.group({
-    name: ['', Validators.required, Validators.minLength(2), Validators.maxLength(100)],
+    name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
     type: ['', Validators.required],
     brand: ['', Validators.required],
     price: [0, [Validators.required, Validators.min(0.01), Validators.max(10000)]],

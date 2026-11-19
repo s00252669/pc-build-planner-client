@@ -37,6 +37,34 @@ export class PartForm {
     socket: [''],
     memoryType: [''],
   });
+  
+ onSubmit(): void {
+    if (this.partForm.invalid) return;
 
+    const { name, type, brand, price, wattage, socket, memoryType } = this.partForm.getRawValue();
+    const newPart: CreatePartDto = {
+      name,
+      type,
+      brand,
+      price,
+      wattage,
+      socket: socket || undefined,
+      memoryType: memoryType || undefined,
+    };
+
+    this.saving.set(true);
+    this.saveError.set(null);
+
+    this.partService.addPart(newPart).subscribe({
+      next: (response) => {
+        console.log('Part added successfully:', response);
+        this.router.navigate(['/parts']);
+      },
+      error: (err: Error) => {
+        this.saveError.set(err.message);
+        this.saving.set(false);
+      },
+    });
+  }
 
 }

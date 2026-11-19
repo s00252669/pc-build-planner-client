@@ -2,10 +2,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { PartService } from '../../services/part.service';
 import { Part } from '../../models/part';
 import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-part-list',
-  imports: [RouterLink],
+  imports: [RouterLink, MatButtonModule],
   templateUrl: './part-list.html',
   styleUrl: './part-list.scss',
 })

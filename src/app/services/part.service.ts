@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { PartsResponse } from '../models/part';
+import { Observable } from 'rxjs';
+import { CreatePartDto, Part, PartsResponse } from '../models/part';
 
 @Injectable({ providedIn: 'root' })
 export class PartService {
@@ -9,5 +10,8 @@ export class PartService {
 
   getParts() {
     return this.http.get<PartsResponse>(this.apiUrl);
+  }
+  addPart(part: CreatePartDto): Observable<Part> {
+    return this.http.post<Part>(this.apiUrl, part);
   }
 }

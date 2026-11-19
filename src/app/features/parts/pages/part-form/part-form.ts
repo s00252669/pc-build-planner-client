@@ -1,11 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
-import { PartService } from '../../../services/part.service';
-import { CreatePartDto } from '../../../models/part';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { PartService } from '../../../../services/part.service';
 
 @Component({
   imports: [
@@ -38,5 +37,5 @@ export class PartForm {
     memoryType: [''],
   });
 
-  
+
 }

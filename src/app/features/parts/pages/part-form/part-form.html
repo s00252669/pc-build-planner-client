@@ -1,1 +1,50 @@
-<p>part-form works!</p>
+<form [formGroup]="partForm" (ngSubmit)="onSubmit()">
+  <h2>Add A Part</h2>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Type</mat-label>
+    <input matInput formControlName="type" required>
+    <option value="CPU">CPU</option>
+    <option value="GPU">GPU</option>
+    <option value="Motherboard">Motherboard</option>
+    <option value="RAM">RAM</option>
+    <option value="PSU">PSU</option>
+    <option value="Storage">Storage</option>
+    <mat-error>Type is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Brand</mat-label>
+    <input matInput formControlName="brand" placeholder="e.g., AMD, NVIDIA" required>
+    <mat-error>Brand is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Price </mat-label>
+    <input matInput formControlName="price" placeholder="e.g., 299.99" required>
+    <mat-error>Price is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Wattage</mat-label>
+      <input matInput formControlName="wattage" placeholder="e.g., 650" required>
+      <mat-error>Wattage is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <mat-label>Socket</mat-label>
+        <input matInput formControlName="socket" placeholder="e.g., AM4">
+        <mat-hint>Only required for CPUs and Motherboards</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <mat-label>Memory Type</mat-label>
+        <input matInput formControlName="memoryType" placeholder="e.g., DDR4">
+        <mat-hint>Only required for RAM</mat-hint>
+    </mat-form-field>
+
+    <div class="button-group">
+        <button mat-raised-button color="primary" type="submit" [disabled]="saving()">Add Part</button>
+        <button mat-raised-button color="warn" type="button" routerLink="/parts">Cancel</button>
+        
+    </div>

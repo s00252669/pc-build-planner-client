@@ -27,4 +27,16 @@ export class PartForm {
   saving = signal(false);
   saveError = signal<string | null>(null);
 
+
+  partForm = this.formBuilder.nonNullable.group({
+    name: ['', Validators.required, Validators.minLength(2), Validators.maxLength(100)],
+    type: ['', Validators.required],
+    brand: ['', Validators.required],
+    price: [0, [Validators.required, Validators.min(0.01), Validators.max(10000)]],
+    wattage: [0, [Validators.required, Validators.min(0), Validators.max(2000)]],
+    socket: [''],
+    memoryType: [''],
+  });
+
+  
 }

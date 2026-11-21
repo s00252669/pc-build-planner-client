@@ -20,6 +20,10 @@
         <td>{{ part.type }}</td>
         <td>{{ part.brand }}</td>
         <td>€{{ part.price  }}</td>
+        <td>
+          <a matButton [routerLink]="['/parts', part._id, 'edit']">Edit</a>
+          <button matButton="outlined" (click)="deletePart(part)">Delete</button>
+        </td>
       </tr>
     } @empty {
       <tr><td colspan="4">No parts yet.</td></tr>

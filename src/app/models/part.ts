@@ -25,3 +25,12 @@ export interface CreatePartDto {
   socket?: string;
   memoryType?: string;
 }
+export interface UpdatePartDto {
+  name: string;
+  type: string;
+  brand: string;
+  price: number;
+  wattage: number;
+  socket?: string;
+  memoryType?: string;
+}

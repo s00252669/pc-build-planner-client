@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { CreatePartDto, Part, PartsResponse } from '../models/part';
+import { CreatePartDto, Part, PartsResponse, UpdatePartDto} from '../models/part';
 
 @Injectable({ providedIn: 'root' })
 export class PartService {
@@ -18,6 +18,24 @@ export class PartService {
   }
   addPart(part: CreatePartDto): Observable<Part> {
     return this.http.post<Part>(this.apiUrl, part, {
+      headers: {
+        'X-API-Key': this.apiKey
+      }
+    });
+  }
+    getPartById(id: string): Observable<Part> {
+    return this.http.get<Part>(`${this.apiUrl}/${id}`);
+  }
+
+  updatePart(id: string, changes: UpdatePartDto): Observable<Part> {
+    return this.http.put<Part>(`${this.apiUrl}/${id}`, changes, {
+      headers: {
+        'X-API-Key': this.apiKey
+      }
+    });
+  }
+  deletePart(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`, {
       headers: {
         'X-API-Key': this.apiKey
       }

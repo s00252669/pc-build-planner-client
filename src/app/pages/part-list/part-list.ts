@@ -17,6 +17,9 @@ export class PartList implements OnInit {
   loading = signal(true);
   errorMessage = signal('');
 
+  deleting = signal(false);
+  deleteError = signal<string | null>(null);
+
   ngOnInit() {
     this.partService.getParts().subscribe({
       next: (response) => {
@@ -29,4 +32,23 @@ export class PartList implements OnInit {
       },
     });
   }
+  deletePart(part: Part): void {
+    if (!confirm(`Are you sure you want to delete ${part.name}?`))
+      return;
+
+    this.deleting.set(true);
+    this.deleteError.set(null);
+
+    this.partService.deletePart(part._id).subscribe({
+      next: () => {
+        this.parts.update((list) => list.filter((p) => p._id !== part._id));
+        this.deleting.set(false);
+      },
+      error: (err: Error) => {
+        this.deleteError.set(err.message);
+        this.deleting.set(false);
+      },
+    });
+  }
+    
 }

@@ -50,4 +50,12 @@ export class AuthCustomService {
             map(() => undefined)
         );
     }
+
+    logout(): void {
+        this.http
+        .post('${this.apiUrl}/logout', {}, {withCredentials: true})
+        .subscribe({ error: () => { } });
+        this.clearSession();
+        this.router.navigate(['/login']);
+    }
     

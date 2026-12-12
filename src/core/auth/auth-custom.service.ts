@@ -21,3 +21,20 @@ interface TokenPayload {
     providedIn: 'root',
 })
 export class AuthCustomService {
+    private readonly apiUrl = '${environment.apiUrl}/auth';
+    private http = inject(HttpClient);
+    private router = inject(Router);
+
+    private readonly _token = signal<string | null>(null);
+    private readonly _currentUser = signal<User | null>(null);
+
+    readonly currentUser = this._currentUser.asReadonly();
+    readonly isAuthenticated = computed(() => this._token() !== null);
+
+    private refreshTimer?: ReturnType<typeof setTimeout>;
+    private refreshInProgress$?: Observable<string>;
+
+    get token(): string | null {
+        return this._token();
+    }
+    

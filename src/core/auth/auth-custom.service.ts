@@ -42,4 +42,12 @@ export class AuthCustomService {
         return this.http.post<User>('${this.apiUrl}/register', user);
     }
 
+    login(userCredentials: LoginUserDto): Observable<void> {
+        return this.http
+        .post<AuthResponse>('${this.apiUrl}/login', userCredentials, {withCredentials: true})
+        .pipe(
+            tap(res => this.setSession(res)),
+            map(() => undefined)
+        );
+    }
     

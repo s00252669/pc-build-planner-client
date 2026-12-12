@@ -37,4 +37,9 @@ export class AuthCustomService {
     get token(): string | null {
         return this._token();
     }
+
+    addUser(user: RegisterUserDto): Observable<User> {
+        return this.http.post<User>('${this.apiUrl}/register', user);
+    }
+
     

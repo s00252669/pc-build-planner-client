@@ -16,7 +16,6 @@ import { RegisterUserDto } from '../../../../models/user';
   styleUrl: './register.scss',
   templateUrl: './register.html',
 })
-export class Register {
   export class Register {
   private fb = inject(NonNullableFormBuilder);
   private authService = inject(AuthCustomService);

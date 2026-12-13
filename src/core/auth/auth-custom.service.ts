@@ -44,7 +44,7 @@ export class AuthCustomService {
 
     login(userCredentials: LoginUserDto): Observable<void> {
         return this.http
-        .post<AuthResponse>('${this.apiUrl}/login', userCredentials, {withCredentials: true})
+        .post<authResponse>('${this.apiUrl}/login', userCredentials, {withCredentials: true})
         .pipe(
             tap(res => this.setSession(res)),
             map(() => undefined)
@@ -58,4 +58,51 @@ export class AuthCustomService {
         this.clearSession();
         this.router.navigate(['/login']);
     }
-    
+
+    refresh(): Observable<string> {
+        if (!this.refreshInProgress$) {
+         this.refreshInProgress$ = this.http
+            .post<authResponse>('${this.apiUrl}/refresh', {}, { withCredentials: true })
+            .pipe(
+                tap(res => this.setSession(res)),
+                map(res => res.token),
+                finalize(() => {
+                    this.refreshInProgress$ = undefined;
+                }),
+                shareReplay(1)
+            );
+        }
+        return this.refreshInProgress$;
+    }
+
+    private decodeToken(token: string): TokenPayload {
+         const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(atob(base64)) as TokenPayload;
+    }
+
+    private scheduleRefresh(payload: TokenPayload): void {
+        const msLeft = payload.exp * 1000 - Date.now() 
+        const refreshIn = Math.max(msLeft - 30_000, 0); 
+        clearTimeout(this.refreshTimer);
+        this.refreshTimer = setTimeout(() => {  
+            this.refresh().subscribe({ error: () => this.logout() });
+        }, refreshIn);
+    }
+
+
+    private setSession(res: authResponse): void {
+        this._token.set(res.token);
+        const payload = this.decodeToken(res.token);
+        this._currentUser.set({
+            _id: payload.sub,
+            name: payload.name,
+            email: payload.email,
+        });
+        this.scheduleRefresh(payload);
+    }
+    private clearSession(): void {
+        clearTimeout(this.refreshTimer);
+        this._token.set(null);
+        this._currentUser.set(null);
+    }
+}

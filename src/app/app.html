@@ -1,3 +1,13 @@
 <h1>PC Build Planner</h1>
 
+<nav>
+  @if (auth.isAuthenticated()) {
+    <span>{{ auth.currentUser()?.name }}</span>
+    <button matButton (click)="auth.logout()">Logout</button>
+  } @else {
+    <a matButton routerLink="/login">Login</a>
+    <a matButton routerLink="/register">Register</a>
+  }
+</nav>
+
 <router-outlet />

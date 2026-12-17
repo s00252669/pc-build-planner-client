@@ -1,7 +1,8 @@
 <h2>Parts</h2>
 
-<a matButton="filled" routerLink="/parts/new">Add part</a>
-
+@if (isAuthenticated) {
+  <a matButton routerLink="/parts/new">Add Part</a>
+}
 @if (loading()) {
   <p>Loading...</p>
 } @else if (errorMessage()) {
@@ -21,8 +22,10 @@
         <td>{{ part.brand }}</td>
         <td>€{{ part.price  }}</td>
         <td>
+          @if (isAuthenticated) {
           <a matButton [routerLink]="['/parts', part._id, 'edit']">Edit</a>
           <button matButton="outlined" (click)="deletePart(part)">Delete</button>
+          }
         </td>
       </tr>
     } @empty {

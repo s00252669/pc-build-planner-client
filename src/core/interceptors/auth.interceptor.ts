@@ -14,14 +14,14 @@ function withToken(req: HttpRequest<unknown>, token: string | null): HttpRequest
 // and a 401 from refresh would send us round in a loop.
 function isAuthPath(url: string): boolean {
   const authPaths = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout'];
-  return authPaths.some(path => url.startsWith(`${environment.apiUri}${path}`));
+  return authPaths.some(path => url.startsWith(`${environment.apiUrl}${path}`));
 }
 
 export const AuthInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthCustomService);
 
   // we don't want to attach our token to a request to any other server
-  if (!req.url.startsWith(environment.apiUri)) {
+  if (!req.url.startsWith(environment.apiUrl)) {
     return next(req);
   }
 

@@ -21,7 +21,7 @@ interface TokenPayload {
     providedIn: 'root',
 })
 export class AuthCustomService {
-    private readonly apiUrl = '${environment.apiUrl}/auth';
+    private readonly apiUrl = `${environment.apiUrl}/auth`;
     private http = inject(HttpClient);
     private router = inject(Router);
 
@@ -39,12 +39,12 @@ export class AuthCustomService {
     }
 
     addUser(user: RegisterUserDto): Observable<User> {
-        return this.http.post<User>('${this.apiUrl}/register', user);
+        return this.http.post<User>(`${this.apiUrl}/register`, user);
     }
 
     login(userCredentials: LoginUserDto): Observable<void> {
         return this.http
-        .post<authResponse>('${this.apiUrl}/login', userCredentials, {withCredentials: true})
+        .post<authResponse>(`${this.apiUrl}/login`, userCredentials, {withCredentials: true})
         .pipe(
             tap(res => this.setSession(res)),
             map(() => undefined)
@@ -53,7 +53,7 @@ export class AuthCustomService {
 
     logout(): void {
         this.http
-        .post('${this.apiUrl}/logout', {}, {withCredentials: true})
+        .post(`${this.apiUrl}/logout`, {}, {withCredentials: true})
         .subscribe({ error: () => { } });
         this.clearSession();
         this.router.navigate(['/login']);
@@ -62,7 +62,7 @@ export class AuthCustomService {
     refresh(): Observable<string> {
         if (!this.refreshInProgress$) {
          this.refreshInProgress$ = this.http
-            .post<authResponse>('${this.apiUrl}/refresh', {}, { withCredentials: true })
+            .post<authResponse>(`${this.apiUrl}/refresh`, {}, { withCredentials: true })
             .pipe(
                 tap(res => this.setSession(res)),
                 map(res => res.token),

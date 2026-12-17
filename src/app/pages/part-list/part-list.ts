@@ -3,6 +3,7 @@ import { PartService } from '../../services/part.service';
 import { Part } from '../../models/part';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { AuthCustomService } from '../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-part-list',
@@ -12,7 +13,10 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class PartList implements OnInit {
   private partService = inject(PartService);
+  private authService = inject(AuthCustomService);
 
+  isAuthenticated = this.authService.isAuthenticated();
+  
   parts = signal<Part[]>([]);
   loading = signal(true);
   errorMessage = signal('');
